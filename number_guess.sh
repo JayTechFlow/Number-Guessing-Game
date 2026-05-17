@@ -7,6 +7,10 @@ NUMBER_OF_GUESSES=0
 
 echo "Enter your username:"
 read USERNAME
+if [[ -z $USERNAME ]]
+then
+  exit
+fi
 
 USER_ID=$($PSQL "SELECT user_id FROM users WHERE username='$USERNAME'")
 
